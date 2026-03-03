@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNNI A10's ANIME</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Zen+Dots&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0f1f, #2b0a3d, #0f0c29);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        header h1 {
+            font-family: 'Zen Dots', cursive;
+            font-size: 24px;
+            color: #ff2e63;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff2e63;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle at center, rgba(255,46,99,0.2), transparent 70%);
+        }
+
+        .hero h2 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero h2 span {
+            color: #ff2e63;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 650px;
+            margin-bottom: 40px;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border: 2px solid #ff2e63;
+            border-radius: 30px;
+            background: transparent;
+            color: #ff2e63;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.4s;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: #ff2e63;
+            color: white;
+            box-shadow: 0 0 20px #ff2e63;
+        }
+
+        .section {
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 34px;
+            margin-bottom: 40px;
+            color: #ff2e63;
+        }
+
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.4s;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 0 25px rgba(255,46,99,0.4);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.4s;
+            z-index: 2000;
+        }
+
+        .modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #1b1b2f;
+            padding: 35px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 520px;
+            text-align: center;
+            position: relative;
+            animation: popup 0.4s ease;
+            border: 1px solid rgba(255,46,99,0.4);
+        }
+
+        @keyframes popup {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #ff2e63;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>UNNI A10's ANIME</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#popular">Popular</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h2>WELCOME to <span>UNNI A10's ANIME</span></h2>
+    <p>
+        Enter the world of shinobi, titans, and demon slayers.  
+        Discover legendary stories, powerful heroes, and unforgettable battles from the heart of Japanese anime culture.
+    </p>
+    <button class="btn" onclick="document.querySelector('#popular').scrollIntoView({behavior:'smooth'})">
+        Explore now (探索する)
+    </button>
+</section>
+
+<section class="section" id="popular">
+    <h2>Popular Anime (人気のアニメ)</h2>
+    <div class="anime-grid">
+        <div class="card" onclick="openModal('Naruto','A young ninja, Naruto Uzumaki, seeks recognition and dreams of becoming Hokage — the strongest leader of his village.')">
+            <img src="https://i.ibb.co/6p0z7LP/blue-naruto-uzumaki-desktop-wallpaper-preview.jpg/300x400" alt="Naruto">
+            <h3>Naruto</h3>
+        </div>
+        <div class="card" onclick="openModal('Attack on Titan','Humanity fights for survival against terrifying Titans while uncovering dark truths about their world.')">
+            <img src="https://i.ibb.co/fdF4YCC6/attack-on-titan-epic-scene-desktop-wallpaper-preview.jpg/300x400" alt="Attack on Titan">
+            <h3>Attack on Titan</h3>
+        </div>
+        <div class="card" onclick="openModal('Demon Slayer','After tragedy strikes, Tanjiro becomes a demon slayer to save his sister and defeat evil demons.')">
+            <img src="https://i.ibb.co/99vY8ZzW/images.jpg/300x400" alt="Demon Slayer">
+            <h3>Demon Slayer</h3>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <h2>About (私たちについて)</h2>
+    <p>
+        UNNI A10's ANIME is built for true anime fans who love action, emotion, and epic storytelling.
+        This is your gateway to the anime universe.
+    </p>
+</section>
+
+<section class="section" id="contact">
+    <h2>Contact (お問い合わせ)</h2>
+    <p>Email: unnia10anime@example.com</p>
+</section>
+
+<div class="modal" id="animeModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 UNNI A10's ANIME | Made with ❤️ for Anime Fans</p>
+</footer>
+
+<script>
+    function openModal(title, description) {
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalDescription').innerText = description;
+        document.getElementById('animeModal').classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('animeModal').classList.remove('active');
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById('animeModal');
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
